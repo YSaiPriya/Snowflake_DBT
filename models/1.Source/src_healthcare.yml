@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: healthcare
+    description: Healthcare claims source data loaded from Snowflake
+
+    database: |
+      {%- if target.name == "dev" -%}
+        PRACTICE_DB
+      {%- elif target.name == "qa" -%}
+        QA_PRACTICE_DB
+      {%- elif target.name == "uat" -%}
+        UAT_PRACTICE_DB
+      {%- elif target.name == "prod" -%}
+        PROD_PRACTICE_DB
+      {%- else -%}
+        INVALID_DATABASE
+      {%- endif -%}
+
+    schema: HEALTHCARE
+
+    tables:
+      - name: CLAIMS_RAW
+        description: Raw healthcare claims dataset
+
+        columns:
+          - name: Claim_ID
+            description: Unique claim identifier
+            tests:
+              - unique
+              - not_null
+
+          - name: Provider_ID
+            description: Provider identifier
+            tests:
+              - not_null
+
+          - name: Diagnosis_Code
+            description: Diagnosis code associated with claim
+            tests:
+              - not_null

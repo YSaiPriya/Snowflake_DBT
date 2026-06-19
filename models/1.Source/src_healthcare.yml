@@ -13,8 +13,10 @@ sources:
         UAT_PRACTICE_DB
       {%- elif target.name == "prod" -%}
         PROD_PRACTICE_DB
+      {%- elif target.name == "default" -%} 
+        PRACTICE_DB
       {%- else -%}
-        INVALID_DATABASE
+        PRACTICE_DB
       {%- endif -%}
 
     schema: HEALTHCARE

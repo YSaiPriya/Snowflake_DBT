@@ -37,12 +37,12 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 models:
   health:
-    # Applies to all files under models/example/
-    2.staging:
+    "2.Stage":
       +materialized: view
 
-    3.intermediate:
+    "3.Inter":
       +materialized: view
 
-    4.marts:
+    "4.Mart":
       +materialized: table
+ 

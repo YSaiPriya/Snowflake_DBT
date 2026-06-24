@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: member_source
+    description: Excel member source data loaded into Snowflake
+
+    database: PRACTICE_DB
+    schema: HEALTHCARE
+
+    tables:
+      - name: MEMBER_SOURCE
+        description: Raw member source table from Excel
+
+        columns:
+          - name: ID
+            tests:
+              - not_null
+              - unique
+
+          - name: MEMBERID
+            tests:
+              - not_null
+
+          - name: ISACTIVE
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: [0, 1]
